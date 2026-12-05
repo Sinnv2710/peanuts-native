@@ -43,7 +43,9 @@ def badges(dirs):
 
 class LauncherBadge(unittest.TestCase):
     def test_peanuts_app_is_built_with_the_overlay(self):
-        line = next((l for l in (APP / 'build.gradle').read_text(encoding='utf-8').splitlines() if "if (nxApp == 'peanuts') { release { res.srcDirs" in l), '')
+        # the overlay goes to the Peanuts app and to the taxichaos2 test app (its menu icons are pis_* drawables of the overlay)
+        line = next((l for l in (APP / 'build.gradle').read_text(encoding='utf-8').splitlines() if "release { res.srcDirs" in l and "src/peanuts/res" in l), '')
+        self.assertIn("if (nxApp == 'peanuts' || nxApp == 'taxichaos2') {", line)
         self.assertIn(f"release {{ res.srcDirs += '{OVERLAY}' }}", line)
         self.assertIn(f"debug {{ res.srcDirs += '{OVERLAY}' }}", line)
 
