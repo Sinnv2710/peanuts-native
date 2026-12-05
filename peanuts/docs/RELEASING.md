@@ -12,6 +12,11 @@ Version numbers, tags, version codes, hotfix branches and the beta channel of th
 
 After a change to `peanuts/VERSION`, run `peanuts/scripts/games_catalog.py` and `peanuts/scripts/issue_forms.py` (CI checks both).
 
+To raise the version, run Actions > bump-version > Run workflow (`.github/workflows/bump-version.yml`): choose `patch`, `minor`, `major` or `hotfix`, or give an explicit version.
+It writes `peanuts/VERSION`, runs both scripts above and opens a pull request to `main` from `bump/v<version>`. The same steps run locally with
+`python3 peanuts/scripts/bump_version.py patch --write`. A pull request that changes `peanuts/VERSION` is checked: the version must be valid and not below the base's.
+The workflow does not tag or release; do that after the merge, as below.
+
 ## Tags
 
 - A regular or large release is tagged `vX.Y.Z-1`. 0.1.1 and 0.1.2 take only a bare `vX.Y.Z` and close on Android 13 and older when their update page opens,
