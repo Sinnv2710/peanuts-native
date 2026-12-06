@@ -103,10 +103,10 @@ body:
       label: "Peanuts Native version"
       description: "Settings › About shows it. In an older version, please try the newest first: many problems are fixed there."
       options:
-        - "0.1.12 (the newest)"
+        - "0.1.13 (the newest)"
+        - "0.1.12"
         - "0.1.11"
-        - "0.1.10"
-        - "0.1.9 or older"
+        - "0.1.10 or older"
         - "A test or development build (say which in \"Anything else\")"
     validations:
       required: true
